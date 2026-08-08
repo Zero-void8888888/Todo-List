@@ -15,3 +15,26 @@ body{
     height: 100vh;
     flex:auto;
 }
+
+.defaultContainer{
+    border:green solid 2px;
+    width:200px;
+    height: 200px;
+}
+
+.formContainer{
+    border:purple solid 2px;
+    width:200px;
+    height: 200px;
+    position:absolute;
+    left: 900px;
+}
+
+.items{
+    display:flex;
+    
+}
+
+.textDescription{
+    margin-left: 10px;
+}
