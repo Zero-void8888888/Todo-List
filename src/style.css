@@ -1,3 +1,6 @@
+
+
+
 body{
     display:flex;
     
@@ -7,6 +10,8 @@ body{
     border: blue solid 2px;
     height: 100vh;
     width:400px;
+    display:flex;
+    flex-direction: column;
 }
 
 #main-content{
@@ -14,20 +19,55 @@ body{
     width: 200px;
     height: 100vh;
     flex:auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 80px;
+    background-image: url(../../../Downloads/dot.jpg);
 }
 
 .defaultContainer{
     border:green solid 2px;
-    width:200px;
+    width:600px;
     height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    
+    
+
+}
+
+.itemContainer{
+   
+}
+
+.emptyText{
+    font-size: 1.6rem;
+}
+
+.buttonContainer{
+    
 }
 
 .formContainer{
     border:purple solid 2px;
-    width:200px;
-    height: 200px;
+    width:400px;
+    height: 400px;
     position:absolute;
     left: 900px;
+    background-color: whitesmoke;
+}
+
+form{
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 50px;
+    
 }
 
 .items{
@@ -37,4 +77,189 @@ body{
 
 .textDescription{
     margin-left: 10px;
+}
+
+.btn{
+    height:50px;
+    width:200px;
+}
+
+.title{
+    font-size: 50px;
+    border: red solid 2px;
+    padding:20px;
+    background-color: white;
+}
+
+.subHeader{
+    font-size: 28px;
+    border: purple solid 2px;
+    padding:20px;
+    background-color: white;
+}
+
+.titleContainer{
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+    
+}
+
+.titleContainer label{
+    font-size: 20px;
+    
+}
+.titleContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+
+
+.descriptionContainer{
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.descriptionContainer label{
+    font-size: 20px;
+    
+}
+.descriptionContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+.dueDateContainer{
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.dueDateContainer label{
+    font-size: 20px;
+    
+}
+.dueDateContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+
+
+.priorityContainer{
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.priorityContainer label{
+    font-size: 20px;
+    
+}
+.priorityContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+.formButton{
+    width:100px;
+    align-self: center;
+}
+
+
+.projectContainer{
+    border:purple solid 2px;
+    width:400px;
+    height: 500px;
+    position:absolute;
+    left: 420px;
+    background-color: whitesmoke;
+    
+}
+
+
+
+
+.listContainer{
+    
+    border:red solid 2px; 
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.dropButton{
+    width:100px;
+    align-self: center;
+    
+}
+
+.projectNameContainer{
+    
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.projectNameContainer label{
+    font-size: 20px;
+    
+}
+.projectNameContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+.createContainer{
+    display:flex;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.createContainer label{
+    font-size: 20px;
+    
+}
+.createContainer input{
+    height:20px;
+    width:179px;
+    
+}
+
+
+.createButton{
+    width:100px;
+    align-self: center;
+}
+
+
+
+.sideBarButton{
+    background: none;
+    border:none; 
+    font-size:30px;
+    align-self:center;
+    width: 200px;
+
+}
+
+.viewAllButton{
+    background:none;
+    border:none;
+    font-size:30px;
+    padding-top:20px;
+}
+
+.proButton{
+    background:none;
+    border:none;
+    font-size:30px;
+    padding-top:20px;
 }
