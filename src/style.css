@@ -12,6 +12,7 @@ body{
     width:400px;
     display:flex;
     flex-direction: column;
+    background-color: rgb(97, 105, 120)
 }
 
 #main-content{
@@ -72,6 +73,7 @@ form{
 
 .items{
     display:flex;
+    gap: 10px;
     
 }
 
@@ -247,6 +249,7 @@ form{
     font-size:30px;
     align-self:center;
     width: 200px;
+    
 
 }
 
@@ -262,4 +265,9 @@ form{
     border:none;
     font-size:30px;
     padding-top:20px;
+}
+
+.deleteButton{
+    padding: 1px 1px 1px 1px;
+    align-self: center;
 }

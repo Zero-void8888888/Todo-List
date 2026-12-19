@@ -19,7 +19,7 @@ const todoList = [];
 const project = (name) => {
 
     let todoItems = []
-    let projectIdx = null;
+    let projectIdx = 0;
     
 
     
@@ -32,11 +32,16 @@ const project = (name) => {
         return todoItems.sort((a,b)=> a.priority-b.priority);
     }
 
-    function setItemsComplete () { }
+    function removeItem (index) { 
+        console.log(index);
+        todoItems.splice(index,1);
+        console.log("changed array");
+        console.log(todoItems);
+    }
 
     
 
-    return{name,getTodoItems, sortItems, projectIdx}
+    return{name,getTodoItems, sortItems, removeItem ,projectIdx}
 };
 
 
@@ -76,7 +81,7 @@ todoList.push(person.createProject("default"));
 
 const display = (() =>{
 
-    function itemDisplayer (todoItem, container){
+    function itemDisplayer (todoItem, container,todoItemIdx,project){
         let item  = document.createElement("div");
         item.classList.add("items");
         let textTitle = document.createElement("p");
@@ -84,14 +89,29 @@ const display = (() =>{
         let textDescription = document.createElement("p");
         textDescription.textContent = "Description : " + todoItem.description;
         textDescription.classList.add("textDescription");
+
+        //delete button
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.classList.add("deleteButton");
+
+
+        
+        deleteButton.addEventListener("click", () => {
+            item.remove();
+            project.removeItem(todoItemIdx)
+        })
         
         item.appendChild(textTitle);
         item.appendChild(textDescription);
+        item.appendChild(deleteButton);
+
 
         container.appendChild(item);
     }
 
-    function formLayout(formContainer, user, itemContainer, project){
+    function formLayout(formContainer, user, itemContainer, projectList, project){
         formContainer.replaceChildren();
         let form = document.createElement("form");
 
@@ -158,18 +178,15 @@ const display = (() =>{
             //input turns everything into a string so we have to convert it.
             //if nothing is added to the input values, the submit button shouldn't alter the visibility.
             if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value))  ){
-                itemContainer.replaceChildren();
-                let formItem = todo(titleInput.value,descriptionInput.value,dueDateInput.value,priorityInput.value, false);
-                user.chooseItems(0,formItem);
-                console.log(project[0].sortItems());
-                formContainer.style.visibility = "hidden";
-                for(let i = 0; i < project[0].getTodoItems().length; i++){
-
-                    itemDisplayer(project[0].getTodoItems()[i],itemContainer);
-                    console.log("i got added");
+                    itemContainer.replaceChildren();
+                    let formItem = todo(titleInput.value,descriptionInput.value,dueDateInput.value,priorityInput.value, false);
+                    user.chooseItems(project.projectIdx,formItem);
+                    console.log(todoList[project.projectIdx].sortItems());
+                    formContainer.style.visibility = "hidden";
+                    for(let i = 0; i < todoList[project.projectIdx].getTodoItems().length; i++){
+                        itemDisplayer(projectList[project.projectIdx].getTodoItems()[i],itemContainer,i,project);
+                        console.log("i got added");
                 }
-                
-
             }
         })
 
@@ -201,7 +218,7 @@ const display = (() =>{
         
         
     }
-
+    //list is todoLisr
     function projectLayout(formContainer,user,list){
 
 
@@ -401,10 +418,11 @@ const display = (() =>{
 
     
 
-    //project is the todo list
-    function defaultLayout (project , user) {
+    //projects is the todo list
+    //project is a project item
+    function defaultLayout (projects , user, project) {
         //selecting containers
-        
+        console.log(project);
         let main = document.querySelector("#main-content");
         main.replaceChildren();
         //title stuff
@@ -455,16 +473,17 @@ const display = (() =>{
 
         btn.addEventListener("click" , () => {
         //when button is clicked, add todo items on the screen
-        formLayout(formContainer, user, itemContainer, todoList);
+        formLayout(formContainer, user, itemContainer, todoList,project);
         formContainer.style.visibility = "visible";
-        console.log(project[0].getTodoItems());
+        console.log(projects[0].getTodoItems());
 
         
 
         });
+        console.log("log log")
 
         //adding stuff
-        if(project[0].getTodoItems().length === 0 ){
+        if(projects[0].getTodoItems().length === 0 ){
             //if its empty, display text saying it's empty
             let emptyText = document.createElement("p");
             emptyText.classList.add("emptyText");
@@ -479,13 +498,13 @@ const display = (() =>{
             
         }
         else{
-            console.log("bruh u know you need love me");
+            console.log("bruh u know ");
             itemContainer.replaceChildren();
-            console.log(project[0].sortItems());
+            console.log(projects[0].sortItems());
 
-            for(let i = 0; i < project[0].getTodoItems().length; i++){
+            for(let i = 0; i < projects[0].getTodoItems().length; i++){
 
-                itemDisplayer(project[0].getTodoItems()[i],itemContainer);
+                itemDisplayer(projects[0].getTodoItems()[i],itemContainer,project);
                 console.log("i got added");
             }
             
@@ -499,8 +518,11 @@ const display = (() =>{
         main.appendChild(container);
         main.appendChild(formContainer);
     }
-
-    function otherProjects(project,user,item){
+    //project is todoList
+    //item is a project item
+    // I could change the i use project in the if conditions just to use item
+    // there is reduandcy
+    function otherProjects(user,project){
         //selecting containers
         
         let main = document.querySelector("#main-content");
@@ -508,7 +530,7 @@ const display = (() =>{
         //title stuff
         let title = document.createElement("h1");
         title.classList.add("title");
-        title.textContent = item.name;
+        title.textContent = project.name;
 
         //sub title stuff
 
@@ -553,16 +575,16 @@ const display = (() =>{
 
         btn.addEventListener("click" , () => {
         //when button is clicked, add todo items on the screen
-        formLayout(formContainer, user, itemContainer, todoList);
+        formLayout(formContainer, user, itemContainer, todoList,project);
         formContainer.style.visibility = "visible";
-        console.log(project[0].getTodoItems());
+        console.log(project.getTodoItems());
 
         
 
         });
 
         //adding stuff
-        if(project[item.projectIdx].getTodoItems().length === 0 ){
+        if(project.getTodoItems().length === 0 ){
             //if its empty, display text saying it's empty
             let emptyText = document.createElement("p");
             emptyText.classList.add("emptyText");
@@ -577,13 +599,13 @@ const display = (() =>{
             
         }
         else{
-            console.log("bruh u know you need love me");
+            console.log("bruh u know you");
             itemContainer.replaceChildren();
-            console.log(project[item.projectIdx].sortItems());
+            console.log(project.sortItems());
 
-            for(let i = 0; i < project[item.projectIdx].getTodoItems().length; i++){
+            for(let i = 0; i < project.getTodoItems().length; i++){
 
-                itemDisplayer(project[item.projectIdx].getTodoItems()[i],itemContainer);
+                itemDisplayer(project.getTodoItems()[i],itemContainer,project);
                 console.log("i got added");
             }
             
@@ -598,7 +620,7 @@ const display = (() =>{
         main.appendChild(formContainer);
     }
 
-    function viewAllLayout (project, user){
+    function viewAllLayout (projectList, user){
         let main = document.querySelector("#main-content");
         main.replaceChildren();
 
@@ -617,16 +639,16 @@ const display = (() =>{
         container.classList.add("defaultContainer");
         console.log("bro");
 
-        for(let item of project){
+        for(let item of projectList){
             let pro = document.createElement("button");
             pro.classList.add("proButton");
             pro.textContent = item.name;
             pro.addEventListener("click", () => {
                 if(item.name === "default"){
-                    defaultLayout(project,user);
+                    defaultLayout(projectList,user,item);
                 }
                 else{
-                    otherProjects(project,user,item);
+                    otherProjects(user,item);
                 }
             })
 
@@ -682,7 +704,9 @@ const display = (() =>{
 
 
 
-    defaultLayout(todoList, person);
+
+
+    defaultLayout(todoList, person,todoList[0]);
     sideBar(person,todoList);
 
 })();
