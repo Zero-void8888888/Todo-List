@@ -1,5 +1,9 @@
 import "./style.css"
 
+import { formatDistance, subDays,isPast } from "date-fns";
+
+
+
 // created three todo items
 const todo  = ( title, description, dueDate, priority, checkList) => {
     
@@ -149,6 +153,7 @@ const display = (() =>{
 
         let dueDateInput = document.createElement("input");
          dueDateInput.id = "formDueDate";
+         dueDateInput.type = "date";
         //for priority
         let priorityContainer = document.createElement("div");
         priorityContainer.classList.add("priorityContainer");
@@ -173,13 +178,15 @@ const display = (() =>{
         //add an event listner
 
         formButton.addEventListener("click", () => {
-            
+            let dateParts = dueDateInput.value.split("-");
+            let date = new Date(Number(dateParts[0]),Number(dateParts[1])-1,Number(dateParts[2]));
             // converting number and making sure the priority is a number
             //input turns everything into a string so we have to convert it.
             //if nothing is added to the input values, the submit button shouldn't alter the visibility.
-            if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value))  ){
+            if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value)) && !isPast(date)  ){
+                    
                     itemContainer.replaceChildren();
-                    let formItem = todo(titleInput.value,descriptionInput.value,dueDateInput.value,priorityInput.value, false);
+                    let formItem = todo(titleInput.value,descriptionInput.value,date,priorityInput.value, false);
                     user.chooseItems(project.projectIdx,formItem);
                     console.log(todoList[project.projectIdx].sortItems());
                     formContainer.style.visibility = "hidden";
