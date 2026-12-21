@@ -4,7 +4,31 @@ import { formatDistance, subDays,isPast } from "date-fns";
 
 
 
-// created three todo items
+function setStyles(project){
+    for(let i = 0; i < localStorage.length;i++){
+        if(JSON.parse(localStorage.getItem(`project${project.projectIdx}item${i}`))){
+
+           project.getTodoItems().push(JSON.parse(localStorage.getItem(`project${project.projectIdx}item${i}`)));
+    }
+    console.log("StorageLength:" + localStorage.length)
+    console.log(i)
+
+    console.log("object");
+    console.log(console.log(localStorage.getItem(`project${project.projectIdx}item${i}`)))
+  }
+}
+
+function populateStorage(project ,i,item){
+    console.log("populateStorgeRunning:");
+    localStorage.setItem(`project${project.projectIdx}item${i}`,JSON.stringify(item));
+    console.log("project:"+project+"  and "+`project${project.projectIdx}item${i}` );
+    console.log("Json.parse get"+JSON.parse(localStorage.getItem(`project${project.projectIdx}item${i}`)))
+    console.log("normal:"+localStorage.getItem(`project${project.projectIdx}item${i}`))
+}
+
+
+
+// created todo item object
 const todo  = ( title, description, dueDate, priority, checkList) => {
     
 
@@ -104,6 +128,8 @@ const display = (() =>{
         
         deleteButton.addEventListener("click", () => {
             item.remove();
+            console.log("this is the index")
+            console.log(todoItemIdx);
             project.removeItem(todoItemIdx)
         })
         
@@ -184,10 +210,11 @@ const display = (() =>{
             //input turns everything into a string so we have to convert it.
             //if nothing is added to the input values, the submit button shouldn't alter the visibility.
             if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value)) && !isPast(date)  ){
-                    
+
                     itemContainer.replaceChildren();
                     let formItem = todo(titleInput.value,descriptionInput.value,date,priorityInput.value, false);
                     user.chooseItems(project.projectIdx,formItem);
+                    populateStorage(project,project.getTodoItems().length-1,formItem);
                     console.log(todoList[project.projectIdx].sortItems());
                     formContainer.style.visibility = "hidden";
                     for(let i = 0; i < todoList[project.projectIdx].getTodoItems().length; i++){
@@ -329,6 +356,7 @@ const display = (() =>{
 
         let dueDateInput = document.createElement("input");
          dueDateInput.id = "formDueDate";
+         dueDateInput.type = "date";
         //for priority
         let priorityContainer = document.createElement("div");
         priorityContainer.classList.add("priorityContainer");
@@ -353,21 +381,24 @@ const display = (() =>{
         //add an event listner
 
         formButton.addEventListener("click", () => {
-            
+
+            let dateParts = dueDateInput.value.split("-");
+            let date = new Date(Number(dateParts[0]),Number(dateParts[1])-1,Number(dateParts[2]));
             // converting number and making sure the priority is a number
             //input turns everything into a string so we have to convert it.
             //if nothing is added to the input values, the submit button shouldn't alter the visibility.
-            if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value)) && projectInput.value != "" ){
+            if(titleInput.value != "" && descriptionInput.value != ""  && dueDateInput.value != "" && priorityInput.value != "" && !Number.isNaN(Number(priorityInput.value)) && projectInput.value != "" && !isPast(date) ){
                 let counter = 0;
                 for(let projectItem of list){
                     if(projectItem.name === projectInput.value){
                         
-                        let formItem = todo(titleInput.value,descriptionInput.value,dueDateInput.value,priorityInput.value, false);
+                        let formItem = todo(titleInput.value,descriptionInput.value,date,priorityInput.value, false);
                         user.chooseItems(counter,formItem);
+                        populateStorage(project,project.getTodoItems().length-1,formItem);
                         formContainer.style.visibility = "hidden";
                         console.log("it worked");
                         console.log(todoList);
-                        defaultLayout(todoList,person);
+                        defaultLayout(todoList,user,projectItem);
                     }
                     else{
                         console.log(projectItem.name);
@@ -511,7 +542,7 @@ const display = (() =>{
 
             for(let i = 0; i < projects[0].getTodoItems().length; i++){
 
-                itemDisplayer(projects[0].getTodoItems()[i],itemContainer,project);
+                itemDisplayer(projects[0].getTodoItems()[i],itemContainer,i,project);
                 console.log("i got added");
             }
             
@@ -655,6 +686,7 @@ const display = (() =>{
                     defaultLayout(projectList,user,item);
                 }
                 else{
+                    setStyles(project);
                     otherProjects(user,item);
                 }
             })
@@ -712,7 +744,10 @@ const display = (() =>{
 
 
 
-
+    console.log("firstItem"+localStorage.getItem("project0item0"))
+    console.log("project0:"+ todoList[0].getTodoItems().length)
+    
+    setStyles(todoList[0]);
     defaultLayout(todoList, person,todoList[0]);
     sideBar(person,todoList);
 
