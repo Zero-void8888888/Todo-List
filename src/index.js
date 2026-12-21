@@ -3,7 +3,7 @@ import "./style.css"
 import { formatDistance, subDays,isPast } from "date-fns";
 
 
-
+// adds the item in the storage to the array
 function setStyles(project){
     for(let i = 0; i < localStorage.length;i++){
         if(JSON.parse(localStorage.getItem(`project${project.projectIdx}item${i}`))){
@@ -18,6 +18,7 @@ function setStyles(project){
   }
 }
 
+//adds items to the storage
 function populateStorage(project ,i,item){
     console.log("populateStorgeRunning:");
     localStorage.setItem(`project${project.projectIdx}item${i}`,JSON.stringify(item));
@@ -144,6 +145,19 @@ const display = (() =>{
     function formLayout(formContainer, user, itemContainer, projectList, project){
         formContainer.replaceChildren();
         let form = document.createElement("form");
+        
+
+        // exit button
+        let exitContainer = document.createElement("div");
+        exitContainer.classList.add("exitContainer");
+        let exitButton = document.createElement("button");
+        exitButton.type = "button";
+        exitButton.classList.add("exitButton");
+        exitButton.textContent = "X";
+
+        exitButton.addEventListener("click", ()=>{
+            formContainer.style.visibility = "hidden";
+        })
 
         //for title
         let titleContainer = document.createElement("div");
@@ -231,6 +245,8 @@ const display = (() =>{
         //add
         formContainer.appendChild(form);
 
+        exitContainer.appendChild(exitButton)
+
         titleContainer.appendChild(formTitle);
         titleContainer.appendChild(titleInput);
 
@@ -242,7 +258,12 @@ const display = (() =>{
 
         priorityContainer.appendChild(formPriority);
         priorityContainer.appendChild(priorityInput);
+        
+       
 
+        
+
+        form.appendChild(exitContainer);
         form.appendChild(titleContainer);
         form.appendChild(descriptionContainer);
         form.appendChild(dueDateContainer);
@@ -258,6 +279,17 @@ const display = (() =>{
 
         formContainer.replaceChildren();
         let form = document.createElement("form");
+        // exit button
+        let exitContainer = document.createElement("div");
+        exitContainer.classList.add("exitContainer");
+        let exitButton = document.createElement("button");
+        exitButton.type = "button";
+        exitButton.classList.add("exitButton");
+        exitButton.textContent = "X";
+
+        exitButton.addEventListener("click", ()=>{
+            formContainer.style.visibility = "hidden";
+        })
 
         //creating div to show project list
         let listContainer = document.createElement("div");
@@ -424,7 +456,7 @@ const display = (() =>{
 
         //add
         formContainer.appendChild(form);
-
+        exitContainer.appendChild(exitButton);
         projectNameContainer.appendChild(projectLabel);
         projectNameContainer.appendChild(projectInput);
 
@@ -441,7 +473,7 @@ const display = (() =>{
         priorityContainer.appendChild(priorityInput);
 
 
-        
+        form.appendChild(exitContainer);
         form.appendChild(listContainer);
         form.appendChild(projectNameContainer);
         form.appendChild(titleContainer);
