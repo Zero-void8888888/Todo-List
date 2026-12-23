@@ -118,6 +118,8 @@ const display = (() =>{
         let textDescription = document.createElement("p");
         textDescription.textContent = "Description : " + todoItem.description;
         textDescription.classList.add("textDescription");
+        let dueDate = document.createElement("p");
+        dueDate.textContent = "dueDate: " +todoItem.dueDate.split("T")[0];
 
         //delete button
 
@@ -136,6 +138,7 @@ const display = (() =>{
         
         item.appendChild(textTitle);
         item.appendChild(textDescription);
+        item.appendChild(dueDate);
         item.appendChild(deleteButton);
 
 
@@ -762,15 +765,60 @@ const display = (() =>{
         
 
 
-        sideBar.appendChild(sideBarButton);
-        sideBar.appendChild(projectContainer);
-        sideBar.appendChild(viewAllButton);
+        
 
         sideBarButton.addEventListener("click", () =>{
             projectLayout(projectContainer,user, project);
             projectContainer.style.visibility = "visible";
         
         })
+
+        
+
+        // display projects in sidebar
+        let projectLabel = document.createElement("p");
+        projectLabel.textContent = "Projects";
+        projectLabel.classList.add("projectLabel");
+
+        let projectsDisplayContainer = document.createElement("div");
+        projectsDisplayContainer.classList.add("projectDisplayContainer");
+
+
+
+        for(let project of todoList){
+            let projectDisplaySubContainer = document.createElement("div");
+
+            let projectDisplayHeader = document.createElement("p");
+            projectDisplayHeader.textContent =  project.name ;
+            projectDisplayHeader.classList.add("projectDisplayHeader");
+
+            let projectItemsContainer = document.createElement("div");
+            projectItemsContainer.classList.add("projectItemsContainer");
+            
+
+            projectDisplaySubContainer.appendChild(projectDisplayHeader);
+            projectDisplaySubContainer.appendChild(projectItemsContainer);
+
+            for(let item of project.getTodoItems()){
+               
+                let projectItem = document.createElement("p");
+                projectItem.textContent = "Item: " + item.title;
+                projectItem.classList.add("projectItem");
+
+                projectItemsContainer.appendChild(projectItem);
+
+                
+                
+            }
+            projectsDisplayContainer.appendChild(projectDisplaySubContainer);
+        }
+
+        // add to sidebar
+        sideBar.appendChild(sideBarButton);
+        sideBar.appendChild(projectContainer);
+        sideBar.appendChild(viewAllButton);
+        sideBar.appendChild(projectLabel);
+        sideBar.appendChild(projectsDisplayContainer);
     }
 
 

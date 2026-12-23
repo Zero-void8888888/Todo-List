@@ -291,3 +291,42 @@ form{
     justify-content: flex-end;
     
 }
+
+.projectLabel{
+    display:flex;
+    flex-direction: column;
+    align-self: flex-start;
+    color:white;
+    background:none;
+    font-size:35px;
+    color: white;
+}
+
+.projectDisplayContainer{
+    color:white;
+}
+
+.projectDisplaySubContainer{
+
+}
+
+.projectDisplayHeader{
+    display:flex;
+    background:none;
+    font-size:30px;
+    padding-left:20px;
+    color: white;
+    
+}
+
+.projectItemsContainer{
+    display:flex;
+    flex-direction: column;
+    padding-left:60px;
+    font-size:20px;
+    
+}
+
+.projectItem{
+
+}
